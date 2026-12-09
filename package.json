@@ -1,0 +1,18 @@
+{
+  "name": "branchops-sync",
+  "version": "1.0.0",
+  "description": "Branch Ops Tracker sync server for Render (PostgreSQL storage)",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=20 <25"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
