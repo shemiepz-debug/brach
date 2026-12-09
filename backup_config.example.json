@@ -1,0 +1,6 @@
+{
+  "lanes": {
+    "staff":   { "source": "D:/BranchOps/Staff Management",  "target": "E:/Backup/Staff Management" },
+    "license": { "source": "D:/BranchOps/License Dashboard", "target": "E:/Backup/License Dashboard" }
+  }
+}
