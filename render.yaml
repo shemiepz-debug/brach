@@ -1,0 +1,21 @@
+# Render Blueprint - Branch Ops Tracker sync server (free tier)
+# Render dashboard -> New -> Blueprint -> pick this GitHub repo.
+services:
+  - type: web
+    name: branchops-sync-kw       # becomes https://branchops-sync-kw.onrender.com (a suffix is added if the name is taken)
+    runtime: node
+    plan: free
+    region: frankfurt             # closest Render region to Kuwait; cannot be changed later. Keep Neon in the same region (AWS Europe - Frankfurt).
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health      # Render uses this to decide a deploy is live
+    autoDeployTrigger: commit     # redeploy on every push to the linked branch
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL         # Neon connection string - you are prompted for it on first Blueprint creation
+        sync: false
+      - key: ACCESS_KEY           # the shared key the app sends; must equal DEFAULT_KEY in index.html
+        sync: false
+      - key: SERVE_APP            # true = also serve index.html at "/" so phones/browsers can open the app here
+        value: "true"
